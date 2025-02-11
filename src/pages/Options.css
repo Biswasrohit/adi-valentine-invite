@@ -1,0 +1,145 @@
+/* General Page Styling */
+.options-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Prevents cutoff at the top */
+  text-align: center;
+  padding: 500px 5% 50px; /* Adjusted excessive padding */
+  color: white;
+  width: 100vw;
+  max-width: 900px; /* Keeps layout balanced */
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+/* Section Headers */
+h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+h3 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 15px; /* Reduced space */
+  width: 100%;
+}
+
+/* Category Styling */
+.category {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+/* Card Grid Layout */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto;
+  justify-content: center;
+}
+
+/* Card Styling */
+.card {
+  background-color: white;
+  color: #ff4d6d;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  max-width: 220px;
+  min-width: 180px;
+  cursor: pointer; /* Makes entire card clickable */
+  border: 2px solid transparent; /* Default border */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Ensures images fit nicely */
+.card-image {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* Prevents link from blocking card clicks */
+.card-title-container {
+  pointer-events: none;
+}
+
+/* Keeps the actual <a> clickable */
+.card-title-container a {
+  pointer-events: all;
+  color: #92132a;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.card-title-container a:hover {
+  text-decoration: underline;
+}
+
+/* Select Button */
+.select-button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  background-color: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.select-button:hover {
+  background-color: #cc0000;
+}
+
+/* Selected Card Style */
+.card.selected {
+  border: 3px solid #8b0c24;
+  border-color: #8b0c24;
+  background-color: #ffe6e6;
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Selection Message */
+.selection-message {
+  font-size: 1.3rem;
+  color: white;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* Final Message */
+.final-message {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #ffe6e6;
+  margin-top: 40px;
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
