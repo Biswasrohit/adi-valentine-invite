@@ -1,30 +1,31 @@
-/* General Page Styling */
 .options-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start; /* Prevents cutoff at the top */
+  justify-content: flex-start;
   text-align: center;
-  padding: 500px 5% 50px; /* Adjusted excessive padding */
+  padding: 50px 5% 60px;
   color: white;
-  width: 100vw;
-  max-width: 900px; /* Keeps layout balanced */
+  width: 100%;
+  max-width: 900px;
   margin: 0 auto;
   overflow-x: hidden;
+  min-height: 100vh;
 }
 
 /* Section Headers */
-h2 {
-  font-size: 2.5rem;
-  margin-bottom: 30px;
-  text-align: center;
+.options-container h2 {
+  font-size: 2.8rem;
+  margin-bottom: 40px;
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
 }
 
-h3 {
+.options-container h3 {
   font-size: 2rem;
   text-align: center;
-  margin-bottom: 15px; /* Reduced space */
+  margin-bottom: 20px;
   width: 100%;
+  letter-spacing: 1px;
 }
 
 /* Category Styling */
@@ -33,95 +34,113 @@ h3 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 30px;
+  margin-bottom: 40px;
+  animation: slideUp 0.6s ease-out both;
+}
+
+.category:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.category:nth-child(3) {
+  animation-delay: 0.25s;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Card Grid Layout */
 .card-container {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
   width: 100%;
-  max-width: 750px;
+  max-width: 780px;
   margin: 0 auto;
-  justify-content: center;
 }
 
 /* Card Styling */
 .card {
   background-color: white;
-  color: #ff4d6d;
-  border-radius: 10px;
-  padding: 15px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  color: #c9184a;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
   text-align: center;
-  transition: transform 0.3s, box-shadow 0.3s;
-  max-width: 220px;
-  min-width: 180px;
-  cursor: pointer; /* Makes entire card clickable */
-  border: 2px solid transparent; /* Default border */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* Ensures images fit nicely */
-.card-image {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  margin-top: 10px;
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
-/* Prevents link from blocking card clicks */
+/* Card images */
+.card-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+/* Card title link */
 .card-title-container {
   pointer-events: none;
 }
 
-/* Keeps the actual <a> clickable */
 .card-title-container a {
   pointer-events: all;
   color: #92132a;
   font-weight: bold;
   text-decoration: none;
+  font-size: 1.1rem;
 }
 
 .card-title-container a:hover {
   text-decoration: underline;
 }
 
-/* Select Button */
-.select-button {
-  margin-top: 10px;
-  padding: 10px 20px;
-  font-size: 1rem;
-  background-color: #ff4d6d;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: 0.3s;
+.card p {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 4px 0;
 }
 
-.select-button:hover {
-  background-color: #cc0000;
+.cuisine {
+  font-style: italic;
+  color: #999 !important;
+  font-size: 0.8rem !important;
 }
 
 /* Selected Card Style */
 .card.selected {
-  border: 3px solid #8b0c24;
-  border-color: #8b0c24;
-  background-color: #ffe6e6;
-  transform: scale(1.05);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+  border: 3px solid #c9184a;
+  background-color: #fff0f3;
+  transform: scale(1.04);
+  box-shadow: 0 8px 25px rgba(201, 24, 74, 0.25);
 }
 
 /* Selection Message */
 .selection-message {
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   color: white;
   font-weight: bold;
-  margin-top: 10px;
+  margin-top: 12px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 /* Final Message */
@@ -129,17 +148,42 @@ h3 {
   font-size: 1.8rem;
   font-weight: bold;
   color: #ffe6e6;
-  margin-top: 40px;
+  margin-top: 50px;
   text-align: center;
-  animation: fadeIn 1s ease-in-out;
+  animation: scaleIn 0.7s ease-out;
 }
 
-/* Fade-in Animation */
-@keyframes fadeIn {
+@keyframes scaleIn {
   from {
     opacity: 0;
+    transform: scale(0.8);
   }
   to {
     opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.final-gif {
+  width: 280px;
+  height: auto;
+  margin-top: 20px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Mobile responsive */
+@media (max-width: 640px) {
+  .card-container {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+  }
+
+  .options-container h2 {
+    font-size: 2rem;
+  }
+
+  .options-container h3 {
+    font-size: 1.5rem;
   }
 }

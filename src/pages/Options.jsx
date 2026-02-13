@@ -3,18 +3,14 @@ import "./Options.css";
 import charlie from "../images/charlie.jpg";
 import ruby from "../images/rubys.jpg";
 import rosemary from "../images/rosemary.jpg";
-import bowlero from "../images/bowlero.jpg";
-import movie from "../images/harry.webp";
-import escapegame from "../images/escapegame.jpg";
 import brenner from "../images/brenner.jpeg";
 import grace from "../images/grace.jpg";
 import martha from "../images/berry.jpg";
+import milkmocha from "../images/milkmocha.gif";
 
 function Options() {
-  // State to track selected options
   const [selectedOptions, setSelectedOptions] = useState({
     dinner: null,
-    activity: null,
     dessert: null,
   });
 
@@ -42,27 +38,6 @@ function Options() {
     },
   ];
 
-  const activityOptions = [
-    {
-      name: "Bowlero Queens",
-      address: "69-10 34th Ave, Woodside, NY 11377",
-      link: "https://www.bowlero.com/location/bowlero-queens/",
-      image: bowlero,
-    },
-    {
-      name: "Movie Night",
-      address: "Wherever Farhin is!",
-      link: "https://www.linkedin.com/in/rohitbiswas3/",
-      image: movie,
-    },
-    {
-      name: "The Escape Game NYC",
-      address: "295 Madison Ave, New York, NY 10017",
-      link: "https://theescapegame.com/newyorkcity/",
-      image: escapegame,
-    },
-  ];
-
   const dessertOptions = [
     {
       name: "Max Brenner",
@@ -77,18 +52,17 @@ function Options() {
       image: grace,
     },
     {
-      name: "Farhin's Choice!",
-      address: "Wherever Farhin is!",
-      link: "https://www.linkedin.com/in/farhin-bhuiyan/",
+      name: "Levain Bakery",
+      address: "167 W 74th St, New York, NY 10023",
+      link: "https://www.levainbakery.com/",
       image: martha,
     },
   ];
 
-  // Function to handle selection
   const handleSelection = (category, option) => {
     setSelectedOptions((prev) => ({
       ...prev,
-      [category]: prev[category] === option ? null : option, // Toggle selection
+      [category]: prev[category] === option ? null : option,
     }));
   };
 
@@ -129,44 +103,7 @@ function Options() {
         </div>
         {selectedOptions.dinner && (
           <p className="selection-message">
-            🍽️ You chose {selectedOptions.dinner.name} for dinner!
-          </p>
-        )}
-      </div>
-
-      {/* Activity Section */}
-      <div className="category">
-        <h3>Activity</h3>
-        <div className="card-container">
-          {activityOptions.map((activity, index) => (
-            <div
-              key={index}
-              className={`card ${
-                selectedOptions.activity === activity ? "selected" : ""
-              }`}
-              onClick={() => handleSelection("activity", activity)}
-            >
-              <img
-                src={activity.image}
-                alt={activity.name}
-                className="card-image"
-              />
-              <div className="card-title-container">
-                <a
-                  href={activity.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {activity.name}
-                </a>
-              </div>
-              <p>{activity.address}</p>
-            </div>
-          ))}
-        </div>
-        {selectedOptions.activity && (
-          <p className="selection-message">
-            🎉 You chose {selectedOptions.activity.name} for the activity!
+            You chose {selectedOptions.dinner.name} for dinner!
           </p>
         )}
       </div>
@@ -203,19 +140,18 @@ function Options() {
         </div>
         {selectedOptions.dessert && (
           <p className="selection-message">
-            🍰 You chose {selectedOptions.dessert.name} for dessert!
+            You chose {selectedOptions.dessert.name} for dessert!
           </p>
         )}
       </div>
 
       {/* Final Message */}
-      {selectedOptions.dinner &&
-        selectedOptions.activity &&
-        selectedOptions.dessert && (
-          <p className="final-message">
-            💖 Thank you for being my Valentine! 💖
-          </p>
-        )}
+      {selectedOptions.dinner && selectedOptions.dessert && (
+        <div className="final-message">
+          <p>Thank you for being my Valentine!</p>
+          <img src={milkmocha} alt="Valentine's GIF" className="final-gif" />
+        </div>
+      )}
     </div>
   );
 }
