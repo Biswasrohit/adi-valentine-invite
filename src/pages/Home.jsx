@@ -48,7 +48,7 @@ function Home() {
       </div>
 
       <h1 className="home-title">
-        Hey! Will you be my Valentine?
+        Stuti, will you be my Valentine?
       </h1>
 
       <div className="button-container">
